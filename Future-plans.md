@@ -55,5 +55,4 @@ s0 = fetch(RAM_VALUE);
 
 ## Function arguments??
 
-There are C hacks for implementing named argument passing which make me wonder whether we could do something like passing a PicoBlaze structure
-around or something. Who knows.
+It'd be nice to actually allow function arguments? Who knows?
