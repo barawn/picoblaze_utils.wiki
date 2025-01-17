@@ -6,6 +6,19 @@ This page tries to track future plans, in terms of the 'language' support. Lots 
 
 There's absolutely no reason why ``goto`` shouldn't work, just trust the programmer that they're giving a valid label and pop it out. We already create labels when they're injected anyway. 
 
+## Optimize call/return branches
+
+If the only thing that happens in a conditional is a call or return, it can instead be merged with the jump. So something like
+```
+if (s7 != 0) return;
+```
+should be
+```
+compare s7, 0
+return Z
+```
+rather than a jump plus return.
+
 ## Handle nonnative comparisons with warnings
 
 Instead of just saying "hey we can't handle greater than with register compares" it might be smart to throw a warning and actually implement it
