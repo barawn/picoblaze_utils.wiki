@@ -55,4 +55,19 @@ s0 = fetch(RAM_VALUE);
 
 ## Function arguments??
 
-It'd be nice to actually allow function arguments? Who knows?
+It'd be nice to actually allow function arguments? Who knows? There are C hacks using initializers which could lead to something like
+
+```
+I2C_send3((PicoBlaze) { .s4=0x01, .s5=0x1E, .s6=0x3F });
+```
+which could be automatically syntactically converted to
+```
+s4 = 0x01;
+s5 = 0x1E;
+s6 = 0x3F;
+I2C_send3();
+```
+
+## abandon C entirely?
+
+the other possibility here would be to abandon C entirely and if we want to do a control-flow graph thing, we just have a separate parser. Who knows.
