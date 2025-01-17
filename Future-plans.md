@@ -2,11 +2,11 @@
 
 This page tries to track future plans, in terms of the 'language' support. Lots of these are attempts to clean up the syntax. I kinda wish I could move away from trying to be C compatible, but it'd probably help with additional tools.
 
-## Actually handle gotos
+## ~~Actually handle gotos~~ added
 
-There's absolutely no reason why ``goto`` shouldn't work, just trust the programmer that they're giving a valid label and pop it out. We already create labels when they're injected anyway. 
+There's absolutely no reason why ``goto`` shouldn't work, just trust the programmer that they're giving a valid label and pop it out. We already create labels when they're injected anyway.
 
-## Optimize call/return branches
+## ~~Optimize call/return branches~~ added
 
 If the only thing that happens in a conditional is a call or return, it can instead be merged with the jump. So something like
 ```
