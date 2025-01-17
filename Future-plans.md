@@ -6,6 +6,12 @@ This page tries to track future plans, in terms of the 'language' support. Lots 
 
 There's absolutely no reason why ``goto`` shouldn't work, just trust the programmer that they're giving a valid label and pop it out. We already create labels when they're injected anyway. 
 
+## Handle nonnative comparisons with warnings
+
+Instead of just saying "hey we can't handle greater than with register compares" it might be smart to throw a warning and actually implement it
+properly by flipping the register set (convert to ``<=``) and do the jump C/jump Z pair - if you actually need greater than it's kinda stupid
+to not allow it.
+
 ## Replace ``psm``s with intrinsic functions
 
 The goal here is to make prettier assembly, so sticking assembly in places where it doesn't make sense is just annoying. So just add stuff like
